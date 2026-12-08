@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# Bandile Nhlanhla Magwaza | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My personal portfolio website, showcasing my projects, technical journal and contact details. I am a software developer pursuing a BICT at the Durban University of Technology (DUT).
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Home page with introduction, highlights and project categories
+- Projects filtered by status: completed, in development and experiments
+- Project pages for Lisa Liso, Sentriq and StreetProof
+- Technical journal (articles coming soon)
+- Contact page with GitHub, LinkedIn and email links
 
-## React Compiler
+## Built With
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React, TypeScript, Vite, Tailwind CSS and React Router.
 
-## Expanding the Oxlint configuration
+## Getting Started
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+You need [Node.js](https://nodejs.org/) installed.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open the address shown in the terminal (usually http://localhost:5173).
+
+To create a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Project Structure
+
+```
+public/        CV, favicon and images
+src/
+  components/  Navbar, Hero, Footer and icons
+  sections/    Reusable page sections
+  pages/       Full pages, including project pages
+  data.ts      Social and email links
+```
+
+## Contact
+
+- GitHub: https://github.com/bandilemagwaza91-lang
+- LinkedIn: https://www.linkedin.com/in/bandile-magwaza-100b35363
