@@ -1,12 +1,2 @@
-   
-import Projects from '../sections/projects';
-
-const ProjectsPage = () => {
-  return (
-    <main className="min-h-screen pt-20">
-      <Projects />
-    </main>
-  );
-};
-
-export default ProjectsPage;
+import Projects from '../sections/Projects'
+export default function ProjectsPage() { return <div className="wrap py-12 min-h-[70vh]"><Projects/></div> }

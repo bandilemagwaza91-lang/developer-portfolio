@@ -1,61 +1,17 @@
-import { Link } from 'react-router-dom';
-
-function Navbar() {
-  return (
-    <nav className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#0B0D12]/90 px-6 py-5 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
-
-        {/* Logo / Identity */}
-        <Link
-          to="/"
-          className="text-lg font-bold tracking-tight text-white"
-        >
-          Bandile Magwaza
-          <span className="text-purple-500">.</span>
-        </Link>
-
-        {/* Navigation */}
-        <div className="flex flex-wrap items-center gap-5 text-sm text-gray-400 md:gap-8">
-
-          <Link
-            to="/"
-            className="transition hover:text-purple-400"
-          >
-            Home
-          </Link>
-
-          <Link
-            to="/about"
-            className="transition hover:text-purple-400"
-          >
-            About
-          </Link>
-
-          <Link
-            to="/projects"
-            className="transition hover:text-purple-400"
-          >
-            Projects
-          </Link>
-
-          <Link
-            to="/journal"
-            className="transition hover:text-purple-400"
-          >
-            Journal
-          </Link>
-
-          <Link
-            to="/contact"
-            className="rounded-lg bg-purple-600 px-5 py-2.5 font-medium text-white transition hover:bg-purple-500"
-          >
-            Let's Talk
-          </Link>
-
-        </div>
-      </div>
+import { Link, NavLink } from 'react-router-dom'
+import Icon from './icons'
+import { links } from '../data'
+export default function Navbar() {
+  const round = 'grid place-items-center w-9 h-9 rounded-full bg-white/5'
+  return <header className="border-b border-white/10"><div className="mx-auto max-w-[1520px] px-5 lg:px-16 min-h-14 flex flex-wrap items-stretch justify-between gap-3">
+    <Link to="/" className="flex items-center gap-3 font-semibold text-lg"><b className="text-4xl tracking-tighter text-violet-600">BM</b>Bandile Nhlanhla Magwaza</Link>
+    <nav className="flex gap-2 lg:gap-10 text-[15px] max-md:order-3 max-md:w-full max-md:h-10">
+      {['Home','About','Projects','Journal','Contact'].map(t => <NavLink key={t} end={t==='Home'} to={t==='Home'?'/':'/'+t.toLowerCase()}
+        className={({isActive}) => `flex items-center px-3 border-b-[3px] ${isActive?'border-violet-600 font-semibold':'border-transparent'}`}>{t}{t==='Projects'&&' ⌄'}</NavLink>)}
     </nav>
-  );
+    <div className="flex gap-4 items-center">
+      <a className={round} href={links.github} aria-label="GitHub"><Icon n="github"/></a>
+      <a className={round} href={links.linkedin} aria-label="LinkedIn"><Icon n="linkedin"/></a>
+      <button className={round} onClick={()=>document.body.classList.toggle('light')} aria-label="Toggle theme"><Icon n="moon"/></button>
+    </div></div></header>
 }
-
-export default Navbar;
