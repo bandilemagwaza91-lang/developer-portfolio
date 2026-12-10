@@ -1,6 +1,19 @@
 @import "tailwindcss";
 body{background:#0b0d12;color:#fff;font-family:Inter,system-ui,sans-serif}
-body.light{filter:invert(1) hue-rotate(180deg)} body.light img{filter:invert(1) hue-rotate(180deg)}
+/* Light theme: switched on by adding the "light" class to <html> */
+.light body{background:#f6f7fb;color:#111827}
+.light .text-slate-300{color:#374151}
+.light .text-slate-400{color:#4b5563}
+.light .text-slate-500{color:#6b7280}
+.light .text-violet-300,.light .text-violet-400,.light .outline-btn{color:#6d28d9}
+.light .text-green-400{color:#15803d}
+.light .bg-\[\#171a23\]{background:#fff;box-shadow:0 1px 4px #0001}
+.light .bg-\[\#12141b\]{background:#eceef5}
+.light .bg-white\/5{background:#0000000f}
+.light .bg-violet-900\/60,.light .bg-violet-900\/20{background:#ede9fe}
+.light .border-white\/10,.light .max-md\:border-white\/10{border-color:#0000001a}
+.light .btn{border-color:#0006}
+.light .bg-violet-700{color:#fff}
 @utility wrap{width:100%;max-width:1520px;margin-inline:auto;padding-inline:clamp(20px,5.4vw,90px)}
 @utility btn{display:inline-flex;align-items:center;gap:12px;border:1px solid #fff9;border-radius:99px;padding:9px 24px;font-weight:500}
 @utility outline-btn{display:inline-block;border:1px solid #7c3aed;color:#a78bfa;border-radius:6px;padding:5px 16px;margin-top:16px;font-size:14px}
