@@ -1,10 +1,13 @@
 import { Link, useSearchParams } from 'react-router-dom'
 
-// Change each "type" to match the real status: completed, development or experiments
+// type must be: completed, development or experiments
+// path must match a route in App.tsx
 const projects = [
-  { name: 'LisaLiso', type: 'completed' },
-  { name: 'Sentriq', type: 'development' },
-  { name: 'StreetProof', type: 'experiments' },
+  { title: 'Lisa Liso', type: 'completed', path: 'lisaliso', text: 'A rebuilt skincare e-commerce website with a cart, checkout and admin page.' },
+  { title: 'Sentriq', type: 'development', path: 'sentriq', text: 'Transaction monitoring with an Android app and rule-based fraud detection.' },
+  { title: 'StreetProof', type: 'experiments', path: 'streetproof', text: 'A concept for a more trustworthy streetwear marketplace.' },
+  { title: 'Student File Manager', type: 'completed', path: 'studentfilemanager', text: 'A Python console app for managing student records saved to a file.' },
+  { title: 'Library Management System', type: 'completed', path: 'librarysystem', text: 'A Python and Tkinter desktop app for managing library books.' },
 ]
 
 const views = [
@@ -39,12 +42,13 @@ export default function Projects() {
       <div className="grid gap-5 md:grid-cols-3">
         {shown.map((p) => (
           <Link
-            key={p.name}
-            to={`/projects/${p.name.toLowerCase()}`}
-            className="rounded-lg border-b-4 bg-[#171a23] p-6"
+            key={p.path}
+            to={`/projects/${p.path}`}
+            className="block rounded-lg border-b-4 bg-[#171a23] p-6 transition hover:-translate-y-1"
             style={{ borderColor: views.find((v) => v.type === p.type)?.color }}
           >
-            {p.name} →
+            <h2 className="font-semibold">{p.title} →</h2>
+            <p className="mt-2 text-sm text-slate-400">{p.text}</p>
           </Link>
         ))}
       </div>
