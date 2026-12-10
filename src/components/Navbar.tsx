@@ -7,7 +7,7 @@ export default function Navbar() {
     <Link to="/" className="flex min-w-0 items-center gap-2 py-2 font-semibold sm:gap-3 sm:text-lg"><b className="text-3xl tracking-tighter text-violet-600 sm:text-4xl">BM</b><span className="sm:hidden">Bandile Magwaza</span><span className="hidden sm:inline">Bandile Nhlanhla Magwaza</span></Link>
     <nav className="flex gap-1 text-sm md:gap-4 md:text-[15px] lg:gap-10 max-md:order-3 max-md:w-full max-md:justify-between max-md:overflow-x-auto max-md:border-t max-md:border-white/10 max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden">
       {['Home','About','Projects','Journal','Contact'].map(t => <NavLink key={t} end={t==='Home'} to={t==='Home'?'/':'/'+t.toLowerCase()}
-        className={({isActive}) => `flex shrink-0 items-center whitespace-nowrap px-2 py-3 md:px-3 md:py-0 border-b-[3px] ${isActive?'border-violet-600 font-semibold':'border-transparent'}`}>{t}{t==='Projects'&&<span className="ml-1 hidden md:inline">⌄</span>}</NavLink>)}
+        className={({isActive}) => `flex shrink-0 items-center whitespace-nowrap px-2 py-3 md:px-3 md:py-0 border-b-[3px] ${isActive?'border-violet-600 font-semibold':'border-transparent'}`}>{t}</NavLink>)}
     </nav>
     <div className="flex shrink-0 gap-2 sm:gap-4 items-center">
       <a className={round} href={links.github} aria-label="GitHub"><Icon n="github"/></a>
@@ -15,3 +15,4 @@ export default function Navbar() {
       <button className={round} onClick={()=>document.body.classList.toggle('light')} aria-label="Toggle theme"><Icon n="moon"/></button>
     </div></div></header>
 }
+
